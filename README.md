@@ -15,7 +15,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 | `js/dots.js` | The dot picture in the hero (canvas) |
 | `js/depth.js` | The 3D backgrounds in Career, Skills and Journal (WebGL) |
 | `js/motion.js` | Scroll animation. The site works without it |
-| `js/main.js` | Menu, filters, case-study pages, resume viewer, contact form |
+| `js/main.js` | Menu, filters, case-study pages, resume viewer |
 | `tools/make_resume.py` | Builds the resume PDF (`pip install reportlab`). Then save page 1 as `assets/resume-page.png` for the viewer |
 
 ## Add content
