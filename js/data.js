@@ -15,7 +15,7 @@ window.PORTFOLIO = {
   about: "I am a full-stack developer. I design the screen, write the server behind it, shape the database underneath, and stay with it until the whole thing runs.",
 
   strengths: [
-    ["Front end", "Responsive, accessible interfaces in React and Next.js, with motion that can be switched off."],
+    ["Front end", "Responsive, accessible interfaces in React and Next.js, with motion that respects the visitor's system settings."],
     ["Back end", "Server logic, sign-in, staff roles and rate limits, with clear messages when something fails."],
     ["Data", "PostgreSQL schemas, migrations and transactions, so two people acting at once cannot break a record."],
     ["Testing and delivery", "Unit, integration and browser tests, then deployment on Vercel with the known limits written down."]
