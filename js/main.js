@@ -1,4 +1,4 @@
-/* Navigation, filters, case-study pages, the resume viewer and the contact form. */
+/* Navigation, filters, case-study pages, the resume viewer and the copy button. */
 (() => {
   const D = window.PORTFOLIO, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const home = $("#main"), caseView = $("#case"), top = $(".top"), menuBtn = $(".menu-btn");
@@ -93,61 +93,9 @@
     setTimeout(() => { e.target.textContent = "Copy"; }, 2500);
   });
 
-  /* ---- contact form ---- */
-  const form = $("form"), result = $(".result");
-  $("#form-note").textContent = "This form does not send messages by itself. It checks what you wrote and prepares an email that you send from your own email app. Nothing is stored.";
-  const RULES = {
-    name: (v) => v ? "" : "Please enter your name.",
-    email: (v) => !v ? "Please enter your email address." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "This email looks incomplete. Example: name@example.com",
-    subject: (v) => v ? "" : "Please add a subject.",
-    message: (v) => !v ? "Please write a message." : v.length < 10 ? "Please write at least 10 characters." : ""
-  };
-  function check(name) {
-    const input = form.elements[name], error = RULES[name](input.value.trim());
-    $(`#${name}-e`).textContent = error;
-    input.setAttribute("aria-invalid", !!error);
-    return !error;
-  }
-  Object.keys(RULES).forEach((n) => form.elements[n].addEventListener("input", () => {
-    if (form.elements[n].getAttribute("aria-invalid") === "true") check(n);
-  }));
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    result.textContent = "";
-    const bad = Object.keys(RULES).filter((n) => !check(n));
-    if (bad.length) { form.elements[bad[0]].focus(); return; }
-    const v = Object.fromEntries(Object.keys(RULES).map((n) => [n, form.elements[n].value.trim()]));
-    const text = `${v.message}\n\n${v.name}\n${v.email}`;
-    const p = document.createElement("p"), row = document.createElement("div"), open = document.createElement("a"), copy = document.createElement("button");
-    p.textContent = `Your email is ready, but not sent yet. Open it in your email app, or copy the text and send it to ${D.email}.`;
-    row.className = "row";
-    open.className = "btn main"; open.textContent = "Open in email app";
-    open.href = `mailto:${D.email}?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(text)}`;
-    copy.className = "btn"; copy.type = "button"; copy.textContent = "Copy the text";
-    copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(`To: ${D.email}\nSubject: ${v.subject}\n\n${text}`); copy.textContent = "Copied"; }
-      catch { copy.textContent = "Copy is blocked here"; }
-    });
-    row.append(open, copy); result.append(p, row);
-  });
-
-  /* ---- animation switch (also follows the system's reduced-motion setting) ---- */
-  const motionBtn = $("#motion");
-  const saved = () => { try { return localStorage.getItem("motion"); } catch { return null; } };
-  function motion(on) {
-    on ? Motion.start() : Motion.stop();
-    motionBtn.textContent = Motion.on ? "Turn animation off" : "Turn animation on";
-  }
-  motionBtn.addEventListener("click", () => {
-    const on = !Motion.on;
-    try { localStorage.setItem("motion", on ? "on" : "off"); } catch {}
-    motion(on);
-  });
-  if (!Motion.ready) motionBtn.hidden = true;
+  /* ---- animation: on, unless the visitor's system asks for reduced motion ---- */
   $$("details").forEach((d) => d.addEventListener("toggle", () => Motion.refresh()));
-
-  const wantsMotion = saved() ? saved() === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (Motion.ready) motion(wantsMotion);
+  if (Motion.ready && !matchMedia("(prefers-reduced-motion: reduce)").matches) Motion.start();
   document.fonts.ready.then(() => { Motion.refresh(); if (location.hash) route(false); });
   mark();
 })();
