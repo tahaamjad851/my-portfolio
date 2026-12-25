@@ -4,13 +4,12 @@ window.Motion = (() => {
   const ready = window.gsap && window.ScrollTrigger;
   let lenis = null, ctx = null, cardCtx = null;
   if (ready) gsap.registerPlugin(ScrollTrigger);
-  // The hero shows either the video or the dots, never both.
+  // Each video plays only while it is on screen.
   const video = document.querySelector(".hero-video");
   let onScreen = true;
   const playVideo = () => { if (ctx && onScreen) video.play().catch(() => {}); else video.pause(); };
-  if (video) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; playVideo(); }).observe(video);
-  // The company recording plays by itself only while it is on screen. Its own controls always work.
-  const film = document.querySelector(".film video");
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; playVideo(); }).observe(video);
+  const film = document.querySelector(".film");
   let filmSeen = false;
   const playFilm = () => { if (ctx && filmSeen) film.play().catch(() => {}); else film.pause(); };
   new IntersectionObserver(([e]) => { filmSeen = e.isIntersecting; playFilm(); }, { threshold: 0.35 }).observe(film);
@@ -21,13 +20,10 @@ window.Motion = (() => {
     if (cardCtx) cardCtx.revert();
     cardCtx = gsap.context(() => {
       const all = gsap.utils.toArray(".card");
-      all.forEach((card, i) => {
+      all.forEach((card) => {
         const steps = card.querySelectorAll(".flow li"), img = card.querySelector("img");
         if (steps.length) gsap.from(steps, { x: 40, opacity: 0, stagger: 0.12, duration: 0.5, scrollTrigger: { trigger: card, start: "top 65%" } });
-        if (img) gsap.fromTo(img, { xPercent: 14 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top 15%", scrub: true } });
-        // On large screens the cards stack, and the one behind steps back.
-        if (all[i + 1] && matchMedia("(min-width:1000px) and (min-height:680px)").matches)
-          gsap.to(card, { scale: 0.93, opacity: 0.35, ease: "none", scrollTrigger: { trigger: all[i + 1], start: "top 85%", end: "top 100px", scrub: true } });
+        if (img) gsap.fromTo(card.querySelector(".frame"), { y: 70, opacity: 0.25 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: card, start: "top 95%", end: "top 45%", scrub: true } });
       });
     });
   }
@@ -35,7 +31,7 @@ window.Motion = (() => {
   function start() {
     if (!ready || ctx) return;
     document.documentElement.classList.add("moving");
-    if (!video) Dots.start();
+    Backdrop.start();
     Depth.start();
     if (window.Lenis) {
       lenis = new Lenis({ lerp: 0.11 });
@@ -49,18 +45,17 @@ window.Motion = (() => {
         line.innerHTML = [...line.textContent].map((c) => `<i>${c}</i>`).join("");
       });
       gsap.from(".hero .line i", { yPercent: 110, duration: 0.9, stagger: 0.055, ease: "power4.out" });
-      gsap.from(".role,.hero .lead,.hero .row,.stack-line", { y: 24, opacity: 0, duration: 0.7, stagger: 0.09, delay: 0.45, ease: "power2.out" });
-      gsap.to(".hero-in", { yPercent: -14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+      gsap.from(".hero .role,.hero .lead,.hero .row,.id-facts div", { y: 24, opacity: 0, duration: 0.7, stagger: 0.09, delay: 0.45, ease: "power2.out" });
 
-      gsap.to(".progress", { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.2 } });
-      gsap.to(".ribbon-in", { xPercent: -50, ease: "none", scrollTrigger: { trigger: ".ribbon", start: "top bottom", end: "+=2600", scrub: 0.6 } });
+      // The thin line on the left fills up as you scroll.
+      gsap.to(".progress", { scaleY: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: 0.2 } });
 
       // Big headings slide up as they arrive.
       gsap.utils.toArray("#main h2:not(.sr)").forEach((h) =>
-        gsap.from(h, { y: 90, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 92%" } }));
+        gsap.from(h, { y: 40, opacity: 0, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 92%" } }));
       // The About statement lights up word by word.
       gsap.fromTo(".say span", { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: ".say", start: "top 78%", end: "bottom 45%", scrub: true } });
-      gsap.utils.toArray(".offers li,.strengths div,.skill,.bench div,.entry,#compare tr").forEach((el) =>
+      gsap.utils.toArray(".strengths div,.skill,.tags li,.more").forEach((el) =>
         gsap.from(el, { y: 34, opacity: 0, duration: 0.6, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 94%" } }));
 
       // Roadmap: on large screens the section holds still while the stages pass sideways.
@@ -72,15 +67,16 @@ window.Motion = (() => {
           scrollTrigger: { trigger: section, start: "top top", end: () => "+=" + distance(), pin: true, scrub: 0.4, invalidateOnRefresh: true } });
         // Tabbing to a link in a stage moves the page to where that stage is visible.
         const onFocus = (e) => {
+          if (!e.target.matches(":focus-visible")) return; // mouse clicks do not move the page
           const stage = e.target.closest(".stage"), st = slide.scrollTrigger;
           view.scrollLeft = 0;
-          if (stage && st) scrollTo(st.start + Math.min(distance(), Math.max(0, stage.offsetLeft - 120)));
+          if (stage && st) scrollTo(0, st.start + Math.min(distance(), Math.max(0, stage.offsetLeft - 120)));
         };
         road.addEventListener("focusin", onFocus);
         return () => { section.classList.remove("pinned"); road.removeEventListener("focusin", onFocus); };
       });
     });
-    if (video) playVideo();
+    playVideo();
     playFilm();
     cards();
     ScrollTrigger.sort();
@@ -89,13 +85,13 @@ window.Motion = (() => {
 
   function stop() {
     document.documentElement.classList.remove("moving");
-    if (!video) Dots.stop();
+    Backdrop.stop();
     Depth.stop();
     if (cardCtx) cardCtx.revert();
     if (ctx) ctx.revert();
     if (lenis) { gsap.ticker.remove(raf); lenis.destroy(); }
     lenis = ctx = cardCtx = null;
-    if (video) playVideo();
+    playVideo();
     playFilm();
   }
 

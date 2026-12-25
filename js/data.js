@@ -9,16 +9,13 @@ window.PORTFOLIO = {
   github: "https://github.com/tahaamjad851",
   linkedin: "https://www.linkedin.com/in/taha-amjad851",
 
-  // The moving picture beside the name. Leave video empty ("") to use the drawn dot shapes instead.
-  hero: { video: "assets/hero.mp4", poster: "assets/hero-poster.jpg" },
-
-  about: "I am a full-stack developer. I design the screen, write the server behind it, shape the database underneath, and stay with it until the whole thing runs.",
+  about: "I build web apps from start to finish: the screen, the server and the database.",
 
   strengths: [
-    ["Front end", "Responsive, accessible interfaces in React and Next.js, with motion that respects the visitor's system settings."],
-    ["Back end", "Server logic, sign-in, staff roles and rate limits, with clear messages when something fails."],
-    ["Data", "PostgreSQL schemas, migrations and transactions, so two people acting at once cannot break a record."],
-    ["Testing and delivery", "Unit, integration and browser tests, then deployment on Vercel with the known limits written down."]
+    ["Front end", "Responsive screens in React and Next.js"],
+    ["Back end", "Sign-in, staff roles and server logic"],
+    ["Data", "PostgreSQL databases that keep records correct"],
+    ["Testing", "Automated tests for the features that matter most"]
   ],
 
   responsibilities: [
@@ -49,8 +46,8 @@ window.PORTFOLIO = {
   skills: [
     { group: "Interface", items: [
       ["HTML and CSS", "applied", ["usman-oil-traders", "ust-store", "worldwide-machinery"]],
-      ["JavaScript and TypeScript", "applied", ["usman-oil-traders", "ust-store", "worldwide-machinery"]],
-      ["React and Next.js", "applied", ["usman-oil-traders", "ust-store", "worldwide-machinery"]],
+      ["JavaScript and TypeScript", "applied", ["ust-store", "usman-oil-traders", "worldwide-machinery"]],
+      ["React and Next.js", "applied", ["worldwide-machinery", "usman-oil-traders", "ust-store"]],
       ["Scroll animation (GSAP, Lenis)", "practiced", ["usman-oil-traders"]]
     ]},
     { group: "Server and data", items: [
@@ -68,7 +65,7 @@ window.PORTFOLIO = {
     {
       id: "worldwide-machinery",
       name: "Worldwide Machinery",
-      short: "A client project for a used-machinery company with yards in the USA and Vietnam, built around one action: asking for a quote.",
+      short: "Website redesign for a used-machinery company in the USA and Vietnam.",
       status: "In client review",
       period: "Nov 2026 to now",
       tags: ["Client work", "Full stack"],
@@ -96,7 +93,7 @@ window.PORTFOLIO = {
     {
       id: "usman-oil-traders",
       name: "Usman Oil Traders",
-      short: "A storefront and a full shop counter for an engine oil and parts shop in Kot Samaba.",
+      short: "Online store and counter system for an engine oil shop.",
       status: "Live",
       period: "Aug to Sep 2026",
       tags: ["Full stack", "E-commerce"],
@@ -128,13 +125,14 @@ window.PORTFOLIO = {
     {
       id: "ust-store",
       name: "Umar Siddique Traders",
-      short: "An online store for tractor parts and lubricants, with cash-on-delivery orders and private tracking links.",
+      short: "Online store for tractor parts, with cash on delivery.",
       status: "Built, not launched",
       period: "Oct to Nov 2026",
       tags: ["Full stack", "E-commerce"],
       tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Zod", "Vitest", "Playwright"],
       facts: [["14", "SQL migrations"], ["359", "unit tests at the orders phase"], ["6", "checkout steps"]],
       links: [["Source code on GitHub", "https://github.com/tahaamjad851/ust-store"], ["Project roadmap and test reports", "https://github.com/tahaamjad851/ust-store/blob/main/docs/ROADMAP.md"]],
+      image: ["assets/umar-siddique-traders-home.jpg", "Home page of the Umar Siddique Traders store: a search bar, a green banner with the headline Tractor parts and lubricants, and a form to pick a tractor make and model.", "The home page with its example catalogue, December 2026"],
       flow: ["Cart holds only ids and quantities", "Database recalculates every price", "Order placed in one transaction", "Guest gets a private tracking link", "Staff confirm, ship, collect cash"],
       flowTitle: "How checkout works without trusting the browser",
       code: {
@@ -158,66 +156,61 @@ window.PORTFOLIO = {
     }
   ],
 
-  bench: [
-    ["Order calls to order sheet", "Rebuilding", "Recorded sales calls become text, then rows in an order sheet that a person approves. The first version ran on an n8n trial that has ended, so I am rebuilding it on my own machine."],
-    ["Chatbot builder", "Planned", "A business owner fills in a short form and gets a chatbot set up from the answers."]
-  ],
-
-  // art: the drawing on the card (see ART in render.js)
+  // picture: the file and a short description of it
   roadmap: [
-    { when: "Dec 2026", stage: "Foundations", status: "In progress", art: "page",
+    { when: "Dec 2026", stage: "Foundations", status: "In progress", picture: ["assets/next-1.jpg", "Floating layers of a web page in cream and pink"],
       name: "This portfolio", subject: "Web Technologies",
-      goal: "A personal site in plain HTML, CSS and JavaScript, with three case studies.",
+      goal: "My own site in plain HTML, CSS and JavaScript.",
       output: "A public website",
-      done: "It works at three screen sizes and in two browsers",
+      done: "Works on phone, tablet and desktop",
       learn: ["MDN Web Docs", "https://developer.mozilla.org/"] },
-    { when: "Jan to Feb 2027", stage: "Foundations", status: "Planned", art: "bars",
+    { when: "Jan to Feb 2027", stage: "Foundations", status: "Planned", picture: ["assets/next-2.jpg", "A field of columns that grow from short to tall"],
       name: "Algorithm visualiser", subject: "Data Structures",
-      goal: "A page that plays sorting, trees and path finding step by step, so you can see why one is faster.",
-      output: "An interactive web page with eight algorithms",
-      done: "Every algorithm has tests and shows its step count",
+      goal: "Watch sorting and path finding run step by step.",
+      output: "A web page with eight algorithms",
+      done: "Every algorithm has tests",
       learn: ["MDN canvas tutorial", "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial"] },
-    { when: "Mar to Apr 2027", stage: "Applied practice", status: "Planned", art: "grid",
+    { when: "Mar to Apr 2027", stage: "Applied practice", status: "Planned", picture: ["assets/next-3.jpg", "A week planner made of raised blocks"],
       name: "Semester planner", subject: "Database Systems",
-      goal: "An app where students build a timetable without clashes and work out the GPA they need.",
-      output: "A web app with its database design",
-      done: "Ten classmates plan a real semester with it",
+      goal: "Build a timetable without clashes and plan your GPA.",
+      output: "A web app and its database",
+      done: "Ten classmates plan a semester",
       learn: ["PostgreSQL tutorial", "https://www.postgresql.org/docs/current/tutorial.html"] },
-    { when: "May 2027", stage: "Applied practice", status: "Planned", art: "nodes",
+    { when: "May 2027", stage: "Applied practice", status: "Planned", picture: ["assets/next-4.jpg", "A pink ball joined to smaller balls by thin rods"],
       name: "Live chat server", subject: "Computer Networks",
-      goal: "A chat app with rooms, where messages arrive at once and survive a dropped connection.",
+      goal: "Chat rooms where messages arrive at once.",
       output: "A server, a web client and a load test",
-      done: "100 people connected at once, with no lost messages",
+      done: "100 people chat, no lost messages",
       learn: ["Beej's Guide to Network Programming", "https://beej.us/guide/bgnet/"] },
-    { when: "Jun to Jul 2027", stage: "Portfolio growth", status: "Planned", art: "search",
+    { when: "Jun to Jul 2027", stage: "Portfolio growth", status: "Planned", picture: ["assets/next-5.jpg", "A twisted stack of pages with one pink page sliding out"],
       name: "Lecture notes assistant", subject: "Artificial Intelligence",
-      goal: "Ask a question about your lecture notes and get an answer that shows the page it came from.",
+      goal: "Ask your lecture notes a question and see the source page.",
       output: "A working assistant for one course",
-      done: "Tested on 50 questions, with the wrong answers published",
+      done: "Tested on 50 questions",
       learn: ["pgvector guide", "https://github.com/pgvector/pgvector"] },
-    { when: "Aug to Sep 2027", stage: "Internship ready", status: "Planned", art: "chart",
+    { when: "Aug to Sep 2027", stage: "Internship ready", status: "Planned", picture: ["assets/next-6.jpg", "Hundreds of thin columns that form a wave"],
       name: "Lahore air forecaster", subject: "Machine Learning",
-      goal: "Predict tomorrow's air quality in Lahore from past readings and weather. This could grow into my final year project.",
-      output: "A prototype, an updated resume and 15 internship applications",
-      done: "It beats \"same as today\" on 60 days it has never seen",
+      goal: "Predict tomorrow's air quality in Lahore.",
+      output: "A prototype and 15 internship applications",
+      done: "It beats a simple guess on 60 new days",
       learn: ["Forecasting: Principles and Practice", "https://otexts.com/fpp3/"] }
   ],
 
   journal: [
-    { date: "2026-11-01", topic: "Debugging", title: "The error that appeared when everything worked",
-      learned: "In Next.js, a server action that redirects makes the waiting promise reject. A catch block sees that as an error.",
-      challenge: "Sign-in worked by hand, but the browser test sometimes found an error message on the page.",
-      solved: "I recorded the page during sign-in and saw the alert flash just before the redirect. Then I checked for the redirect signal before showing an error.",
-      improve: "I should have trusted the flaky test sooner. It was right, and my eyes were too slow." },
-    { date: "2026-08-22", topic: "Testing", title: "Two sales, one bottle",
-      learned: "Reading a number and then writing it back is two steps, and another sale can slip in between.",
-      challenge: "How do I prove the stock can never go below zero?",
-      solved: "I ran a real PostgreSQL server in the tests and sent two sales together. With the guard removed, both succeeded. With it back, only one did.",
-      improve: "Switch a guard off once to see the test fail. Otherwise I do not know what the test proves." },
+    { date: "2026-11-01", topic: "Debugging", title: "An error that appeared when everything worked",
+      learned: "In Next.js, a redirect after sign-in can look like an error to the code.",
+      challenge: "Why did a correct sign-in sometimes show an error message?",
+      solved: "I recorded the page, saw the message flash before the redirect, and made the code check for a redirect first.",
+      improve: "Trust the failing test sooner. It was right." },
     { date: "2026-10-31", topic: "Databases", title: "Recorded is not the same as applied",
-      learned: "A migration history can list a change that never reached the database.",
-      challenge: "The admin pages failed because a column was missing, although its migration was marked as done.",
-      solved: "I wrote a repair migration that is safe to run twice, and a read-only check that lists anything missing.",
-      improve: "Run the check after every migration, not only when something breaks." }
+      learned: "A database can say a change was made when it never was.",
+      challenge: "Why was a column missing although its change was marked as done?",
+      solved: "I wrote a repair that is safe to run twice, and a check that lists anything missing.",
+      improve: "Run the check after every change." },
+    { date: "2026-08-22", topic: "Testing", title: "Two sales, one bottle",
+      learned: "Two people can buy the last item if the code reads the stock first and changes it later.",
+      challenge: "How do I prove the stock can never go below zero?",
+      solved: "I changed the stock in one database step, then tested two sales at the same moment. Only one succeeded.",
+      improve: "Turn the protection off once, to see the test fail." }
   ]
 };

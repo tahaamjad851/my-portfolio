@@ -35,7 +35,7 @@
   function sectionTop(el) {
     // A pinned section sits inside a spacer, so measure the spacer.
     const box = el.parentElement.classList.contains("pin-spacer") ? el.parentElement : el;
-    return el.id === "home" ? 0 : Math.max(0, box.getBoundingClientRect().top + scrollY - (el.id === "work" ? 10 : 0));
+    return el.id === "home" ? 0 : Math.max(0, box.getBoundingClientRect().top + scrollY);
   }
   function route(smooth) {
     const id = location.hash.slice(1);
@@ -47,7 +47,7 @@
     } else {
       const wasCase = home.hidden;
       home.hidden = false; caseView.hidden = true; document.title = homeTitle;
-      if (wasCase) { Dots.resize(); Motion.refresh(); }
+      if (wasCase) Motion.refresh();
       const el = id && document.getElementById(id);
       if (el && home.contains(el)) {
         Motion.goTo(sectionTop(el), smooth && !wasCase);
@@ -66,17 +66,16 @@
   });
   addEventListener("hashchange", () => route(true));
 
-  /* ---- active section, solid top bar, back-to-top ---- */
+  /* ---- active section, back-to-top ---- */
   const links = $$("#menu a"), sections = links.map((a) => $(a.hash));
   function mark() {
-    top.classList.toggle("solid", scrollY > 60);
     $(".to-top").classList.toggle("show", scrollY > innerHeight);
     let now = -1;
     if (!home.hidden) {
       let best = -Infinity;
       sections.forEach((s, i) => { const y = s.getBoundingClientRect().top; if (y < innerHeight * 0.4 && y > best) { best = y; now = i; } });
       if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) now = links.length - 1;
-    } else now = 0;
+    } else now = links.findIndex((a) => a.hash === "#work"); // a case study belongs to Projects
     links.forEach((a, i) => i === now ? a.setAttribute("aria-current", home.hidden ? "page" : "location") : a.removeAttribute("aria-current"));
   }
   addEventListener("scroll", mark, { passive: true });

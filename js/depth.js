@@ -34,16 +34,16 @@ window.Depth = (() => {
       float shade = max(dot(n, normalize(vec3(-0.5, 0.75, 0.55))), 0.0);
       light = (0.2 + 0.8 * shade) * clamp(1.75 - z / far, 0.15, 1.0);
       accent = extra.y;
-      float zoom = aspect < 0.8 ? 1.25 : 2.0;
-      // On wide screens the shape sits right of centre, away from the headings.
-      gl_Position = vec4(p.x * zoom / aspect + (aspect > 1.1 ? 0.34 * z : 0.0), p.y * zoom, (z - 6.0) * 0.12 * z, z);
+      float zoom = 1.7;
+      // The shape sits on the right. The text has the left side.
+      gl_Position = vec4(p.x * zoom / aspect + 0.56 * z, p.y * zoom, (z - 6.0) * 0.12 * z, z);
       gl_PointSize = dotSize * far / z;
     }`;
   const FRAGMENT = `
     precision mediump float; varying float light, accent;
     void main(){
       vec2 d = gl_PointCoord - 0.5; if (dot(d, d) > 0.25) discard;
-      gl_FragColor = vec4(mix(vec3(0.96, 0.94, 0.91), vec3(1.0, 0.35, 0.21), accent) * light, 1.0);
+      gl_FragColor = vec4(mix(vec3(0.96, 0.94, 0.91), vec3(0.94, 0.55, 0.55), accent) * light, 1.0);
     }`;
 
   // Same "random" points on every visit.
