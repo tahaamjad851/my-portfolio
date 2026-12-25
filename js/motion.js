@@ -32,7 +32,6 @@ window.Motion = (() => {
     if (!ready || ctx) return;
     document.documentElement.classList.add("moving");
     Backdrop.start();
-    Depth.start();
     if (window.Lenis) {
       lenis = new Lenis({ lerp: 0.11 });
       lenis.on("scroll", ScrollTrigger.update);
@@ -86,7 +85,6 @@ window.Motion = (() => {
   function stop() {
     document.documentElement.classList.remove("moving");
     Backdrop.stop();
-    Depth.stop();
     if (cardCtx) cardCtx.revert();
     if (ctx) ctx.revert();
     if (lenis) { gsap.ticker.remove(raf); lenis.destroy(); }

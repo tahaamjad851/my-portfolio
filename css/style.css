@@ -129,17 +129,14 @@ main:focus,section:focus{outline:none}
 .company .role{margin-bottom:16px}
 .film{display:block;width:100%;height:auto;border:1px solid #4a4245;border-radius:8px;background:#000}
 
-/* career, skills, journal: words on the left, 3D shape on the right (js/depth.js) */
-.side{position:relative;width:54%}
-.side>p{margin-bottom:16px}
-.side .more:first-of-type,.entries{margin-top:28px}
-.depth{position:absolute;inset:0;pointer-events:none}
-.depth canvas{position:sticky;top:0;display:block;width:100%;height:100vh;max-height:100%;opacity:.6}
+/* career, skills, journal: heading and intro on the left, details on the right */
+.split>div>p{margin-bottom:16px}
+.split .more:first-of-type{margin-top:28px}
 table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}
 th,td{text-align:left;padding:10px 14px 10px 0;border-top:1px solid var(--line);vertical-align:top}
 thead th{color:var(--soft);border:0}
 .refs{color:var(--soft);font-size:16px;margin-bottom:22px}
-.skill-groups{margin:28px 0}
+.skill-groups h3:first-child{margin-top:0}
 .skill-groups h3{color:var(--hot);margin:24px 0 8px}
 .skill{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px 20px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
 .skill span,.skill a{color:var(--soft);font-size:16px}
@@ -209,7 +206,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 88px}
 .lost{min-height:100vh;display:grid;align-content:center;gap:20px}
 .lost h1{font-size:clamp(48px,9vw,110px)}
 
-/* tablets: the menu becomes a button, the 3D shapes are hidden */
+/* tablets: the menu becomes a button */
 @media(max-width:1000px){
   .menu-btn{display:block}
   .top nav{position:fixed;inset:0;border:0;border-radius:0;background:var(--bg);flex-direction:column;justify-content:center;gap:0;padding:80px 24px 24px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;z-index:-1;overflow-y:auto}
@@ -219,8 +216,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 88px}
   .open nav{visibility:visible;opacity:1}
   .card{grid-template-columns:1fr;padding:40px 0}
   .visual{order:-1}
-  .side{width:auto}
-  .depth{display:none}
   .id-facts{grid-template-columns:1fr 1fr}
   /* the video sits under the name */
   .hero-in{min-height:0}
