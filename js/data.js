@@ -70,7 +70,7 @@ window.PORTFOLIO = {
       period: "Nov 2026 to now",
       tags: ["Client work", "Full stack"],
       tech: ["Next.js", "TypeScript", "GitHub Actions", "Vercel"],
-      image: ["assets/worldwide-machinery-home.jpg", "Home page of the Worldwide Machinery redesign: the headline Quality used machinery, shipped worldwide, above two buttons: Browse inventory and Get a free quote.", "The redesigned home page, in client review. Contact details are hidden."],
+      image: ["assets/worldwide-machinery-home.jpg", "Home page of the Worldwide Machinery redesign: the headline The Right Machine, The Right Deal over a photo of excavators at dusk, then a form to search machines and a row of equipment categories.", "The redesigned home page, in client review. Contact details are hidden."],
       facts: [["2", "countries: USA and Vietnam"], ["35", "pull requests so far"], ["2", "major design rounds"]],
       links: [],
       linksNote: "The code is private because it belongs to the client, so there is no link here. I can walk through it in person.",
@@ -132,7 +132,7 @@ window.PORTFOLIO = {
       tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Zod", "Vitest", "Playwright"],
       facts: [["14", "SQL migrations"], ["359", "unit tests at the orders phase"], ["6", "checkout steps"]],
       links: [["Source code on GitHub", "https://github.com/tahaamjad851/ust-store"], ["Project roadmap and test reports", "https://github.com/tahaamjad851/ust-store/blob/main/docs/ROADMAP.md"]],
-      image: ["assets/umar-siddique-traders-home.jpg", "Home page of the Umar Siddique Traders store: a search bar, a green banner with the headline Tractor parts and lubricants, and a form to pick a tractor make and model.", "The home page with its example catalogue, December 2026"],
+      image: ["assets/umar-siddique-traders-home.jpg", "Home page of the Umar Siddique Traders store: a search bar, a red tractor in a field behind the headline Tractor parts and lubricants, and a form to pick a tractor make and model.", "The home page with example products. I added the 3D tractor for this portfolio."],
       flow: ["Cart holds only ids and quantities", "Database recalculates every price", "Order placed in one transaction", "Guest gets a private tracking link", "Staff confirm, ship, collect cash"],
       flowTitle: "How checkout works without trusting the browser",
       code: {
