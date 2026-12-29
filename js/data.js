@@ -132,7 +132,7 @@ window.PORTFOLIO = {
       tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Zod", "Vitest", "Playwright"],
       facts: [["14", "SQL migrations"], ["359", "unit tests at the orders phase"], ["6", "checkout steps"]],
       links: [["Source code on GitHub", "https://github.com/tahaamjad851/ust-store"], ["Project roadmap and test reports", "https://github.com/tahaamjad851/ust-store/blob/main/docs/ROADMAP.md"]],
-      image: ["assets/umar-siddique-traders-home.jpg", "Home page of the Umar Siddique Traders store: a search bar, a red tractor in a field behind the headline Tractor parts and lubricants, and a form to pick a tractor make and model.", "The home page with example products. I added the 3D tractor for this portfolio."],
+      image: ["assets/umar-siddique-traders-home.jpg", "Home page design for Umar Siddique Traders: a search bar, the headline Tractor parts and lubricants, a form to pick a tractor make and model, and a photo of a red tractor in a field.", "A home page design I made for this portfolio. The photos are from Unsplash."],
       flow: ["Cart holds only ids and quantities", "Database recalculates every price", "Order placed in one transaction", "Guest gets a private tracking link", "Staff confirm, ship, collect cash"],
       flowTitle: "How checkout works without trusting the browser",
       code: {
